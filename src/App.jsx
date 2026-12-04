@@ -5311,19 +5311,30 @@ export default function App() {
                                     )}
                                   </td>
                                   <td style={{ textAlign: 'right' }}>
-                                    <button
-                                      type="button"
-                                      onClick={() => {
-                                        navigateTo(`/admin/students/${std.id}`);
-                                        setViewingStudent(std);
-                                        fetchSingleStudent(std.id);
-                                      }}
-                                      className="btn-action-view-more"
-                                      title={`View details of ${std.username}`}
-                                    >
-                                      <Eye size={13} />
-                                      <span>View More</span>
-                                    </button>
+                                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', justifyContent: 'flex-end' }}>
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          navigateTo(`/admin/students/${std.id}`);
+                                          setViewingStudent(std);
+                                          fetchSingleStudent(std.id);
+                                        }}
+                                        className="btn-action-view-more"
+                                        title={`View details of ${std.username}`}
+                                      >
+                                        <Eye size={13} />
+                                        <span>View More</span>
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => setStudentToDelete(std)}
+                                        className="btn-action-delete"
+                                        style={{ padding: '0.35rem 0.55rem' }}
+                                        title={`Permanently remove ${std.email}`}
+                                      >
+                                        <Trash2 size={13} />
+                                      </button>
+                                    </div>
                                   </td>
                                 </tr>
                               );
